@@ -1,0 +1,33 @@
+{
+  "strategy": "failover",
+  "cooldown_seconds": 60,
+  "health_interval_seconds": 15,
+  "max_attempts": 3,
+  "services": [
+    {
+      "name": "deepseek",
+      "type": "openai_compatible",
+      "options": {
+        "base_url": "https://api.deepseek.com/v1",
+        "api_key_env": "DEEPSEEK_API_KEY",
+        "timeout_seconds": 60
+      }
+    },
+    {
+      "name": "local-runtime",
+      "type": "openai_compatible",
+      "options": {
+        "base_url": "http://127.0.0.1:11434/v1",
+        "timeout_seconds": 20
+      }
+    },
+    {
+      "name": "mock-guard",
+      "type": "mock",
+      "options": {
+        "models": ["mock-small"],
+        "prefix": "[mock-guard]"
+      }
+    }
+  ]
+}

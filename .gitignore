@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Local gateway data (config, sessions, tokens) — never commit these
+instances/
+*.log
+*.pid
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

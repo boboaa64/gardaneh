@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "instance": "deepseek-first",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8803,
+    "request_timeout_seconds": 30,
+    "max_body_bytes": 1048576,
+    "allow_remote": false
+  },
+  "auth": {
+    "enabled": true,
+    "tokens_file": "tokens.json"
+  },
+  "provider": {
+    "type": "chain",
+    "options": {
+      "strategy": "failover",
+      "cooldown_seconds": 60,
+      "health_interval_seconds": 15,
+      "max_attempts": 3,
+      "services": [
+        {"name": "deepseek", "type": "openai_compatible",
+         "options": {"base_url": "https://api.deepseek.com/v1", "api_key_env": "DEEPSEEK_API_KEY"}},
+        {"name": "local-runtime", "type": "openai_compatible",
+         "options": {"base_url": "http://127.0.0.1:11434/v1", "timeout_seconds": 20}},
+        {"name": "mock-guard", "type": "mock",
+         "options": {"models": ["mock-small"], "prefix": "[mock-guard]"}}
+      ]
+    }
+  },
+  "logging": {"level": "INFO", "file": "state/gateway.log"}
+}

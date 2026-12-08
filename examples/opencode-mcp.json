@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "gardaneh-demo": {
+      "type": "local",
+      "command": ["gardaneh", "mcp", "demo"],
+      "enabled": true
+    },
+    "gardaneh-deepseek": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8803/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_A_TOKEN_FROM_gardaneh_token_add"
+      },
+      "enabled": true
+    }
+  }
+}

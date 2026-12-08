@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "instance": "demo",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8800,
+    "request_timeout_seconds": 30,
+    "max_body_bytes": 1048576,
+    "allow_remote": false
+  },
+  "auth": {"enabled": true, "tokens_file": "tokens.json"},
+  "provider": {
+    "type": "mock",
+    "options": {"models": ["mock-small", "mock-large"], "fail_times": 0}
+  },
+  "logging": {"level": "INFO", "file": "state/gateway.log"}
+}
